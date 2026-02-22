@@ -1,0 +1,394 @@
+/* Prevent adjustments of font size after orientation changes in IE on Windows Phone and in iOS.  */
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+/*  Apply a natural box layout model to all elements  */
+* {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+// end all elements
+
+
+/* --------------------------- BODY --------------------------- */
+body {
+    font-family: $defaultFont;
+    font-weight: $weight-light;
+    min-width: 320px;
+}
+
+
+/* --------------------------- HEADER --------------------------- */
+#headerWrapper {
+    border-bottom: 1px solid $color-bg-dark;
+}
+
+header {
+    display: grid;
+    grid-template-columns: 50px auto;
+    column-gap: $gutter;
+    align-items: center; 
+    padding: .5rem $gutter;
+    background-color: $color-bg-dark;
+
+    span {
+        font-family: $defaultFont;
+        font-size: 1.6rem;
+        font-weight: $weight-light;
+        color: $color-bg-light;
+    }
+}
+
+// end header
+
+
+/* --------------------------- NAVIGATION STUFF GOES HERE --------------------------- */
+
+nav {
+    background-color: $color-bg-light;
+}
+
+#theButton::before {
+    content: "\2630";
+}
+
+#theButton {
+    border: none;
+    background: none;
+    color: $color-bg-light;
+    font-family: $font-text;
+    font-size: 2rem;
+    padding: 0;
+    width: 44px;
+    height: 44px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-weight: 100;
+    cursor: pointer;
+}
+
+#theNav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+li a {
+    font-family: $font-text;
+    font-weight: $weight-medium;
+    color: $color-text-dark;
+    display: block;
+    padding: .75rem $gutter;
+    text-decoration: none;
+
+}
+
+li.active a {
+    background-color: $color-secondary;
+    color: $color-bg-dark;
+}
+
+#theButton.open::before {
+    content: "\2715";
+}
+
+#theNav {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease-out;
+
+    ul {
+        overflow: hidden;
+    }
+}
+
+#theNav.open {
+    grid-template-rows: 1fr;
+}
+
+/* --------------------------- MAIN --------------------------- */
+.parentHero {
+    border: $color-bg-dark;
+    position: relative;
+
+    img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    p {
+        font-family: $defaultFont;
+        font-weight: $regularWeight;
+        color: $color-bg-light;
+        position: absolute;
+        bottom: 65%;
+        left: 50%;
+        transform: translate(-50%);
+        margin: 0;
+        padding: 1rem;
+        width: 100%;
+        text-align: center;
+        font-size: 2rem;
+        text-shadow:
+            0 0 5px rgba(255, 255, 255, 0.6),
+            0 0 15px rgba(255, 255, 255, 0.4),
+            0 0 30px rgba(255, 255, 255, 0.2);
+    }
+}
+
+div.cards {
+    padding: 0 8px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 24px 8px;
+
+    section {
+        padding: 1rem;
+        font-family: $font-text;
+        font-weight: $weight-regular;
+        text-align: center;
+    }
+}
+
+.cards button {
+    background: $color-bg-dark;
+    color: $color-bg-light;
+    border: none;
+    padding: .6rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .2s ease, transform .15s ease;
+}
+
+.cards button:hover {
+    background: $color-bg-light;
+    color: $color-text-dark;
+    transform: scale(1.05);
+}
+
+section img {
+    width: 50px;
+    position: relative;
+}
+
+.bounce:hover img {
+    animation: myBounce 2s 3;
+}
+
+.spin:hover img {
+    animation: mySpin 1s 1;
+}
+
+.pulse:hover img {
+    animation: myPulse 1s 1;
+}
+
+.wiggle:hover:hover {
+    animation: myColor 5s 3;
+}
+
+@keyframes myBounce {
+    0% {
+        bottom: 0;
+        animation-timing-function: ease-out;
+    }
+
+    25% {
+        bottom: 15px;
+        animation-timing-function: ease-in;
+    }
+
+    50% {
+        bottom: 0;
+        animation-timing-function: ease-out;
+    }
+
+    75% {
+        bottom: 7px;
+        animation-timing-function: ease-in;
+    }
+
+    100% {
+        bottom: 0;
+        animation-timing-function: ease-out;
+    }
+}
+
+@keyframes mySpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+@keyframes myPulse {
+
+    0% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.5);
+    }
+
+    50% {
+        transform: scale(0.75);
+    }
+
+    75% {
+        transform: scale(1.25);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+@keyframes myWiggle {
+
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-10deg);
+    }
+
+    50% {
+        transform: rotate(10deg);
+    }
+
+    75% {
+        transform: rotate(-5deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+.wiggle:hover img {
+    animation: myWiggle 0.5s ease-in-out;
+}
+
+div.reviewWrapper {
+    background: $color-bg-light;
+    padding: 2rem 0;
+    font-family: $font-text;
+    text-align: center;
+}
+
+#cards {
+    text-align: center;
+
+    h3 {
+        margin: 2rem $gutter 0 $gutter;
+        text-align: center;
+        color: $font-text;
+    }
+
+    p {
+        font-family: $font-text;
+        margin: .8rem $gutter 1.2rem $gutter;
+        line-height: 1.6;
+    }
+}
+
+
+/* --------------------------- FOOTER --------------------------- */
+#footerWrapper {
+    background-color: $color-bg-dark;
+    color: $color-bg-light;
+    font-family: $font-text;
+    padding: 2rem $gutter 1rem $gutter;
+
+    footer {
+
+        >div {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: $gutter;
+            margin-bottom: 1.5rem;
+        }
+
+        section {
+
+            h2 {
+                font-family: $font-text;
+                font-size: 1.1rem;
+                font-weight: $weight-medium;
+                color: $color-text-light;
+                margin: 0 0 .5rem 0;
+            }
+
+            p {
+                font-family: $font-text;
+                font-size: .9rem;
+                font-weight: $weight-regular;
+                line-height: $leading;
+                margin: 0 0 .5rem 0;
+            }
+
+            a {
+                font-family: $font-text;
+                font-weight: $weight-regular;
+                color: $color-bg-light;
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        .social {
+            ul {
+                list-style: none;
+                display: flex;
+                gap: $gutter;
+                padding: 0;
+                margin: .5rem 0 0 0;
+
+                li {
+                    a {
+                        font-size: 1.2rem;
+                        color: $color-text-light;
+                    }
+                }
+            }
+        }
+
+        .legal {
+            text-align: center;
+            font-size: .75rem;
+            font-family: $font-text;
+            font-weight: $weight-light;
+            border-top: 1px solid;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            color: $color-bg-light;
+
+            a {
+                color: $color-bg-light;
+                margin: 0 .3rem;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+}
+
+// end footer

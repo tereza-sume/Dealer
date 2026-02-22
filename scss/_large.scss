@@ -1,0 +1,30 @@
+header,
+nav,
+main,
+footer {
+    max-width: 1600px;
+    margin: auto;
+}
+
+
+#theButton {
+    display: none;
+}
+
+#theNav ul {
+    display: flex;
+    justify-content: flex-end;
+}
+#theNav ul li a {
+        font-size: 1.15rem;
+        padding: .8rem 1.4rem;
+        letter-spacing: .04em;
+    }
+
+
+div.cards {
+
+    section {
+        flex-basis: calc(33.3333% - (($gutter * 2)/3));
+    }
+}

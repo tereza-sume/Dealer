@@ -1,0 +1,34 @@
+
+#theButton {
+    display: none;
+}
+
+#theNav {
+    grid-template-rows: 1fr;
+}
+
+#theNav ul,
+#theNav ul.open {
+    display: flex;
+
+    li a {
+        font-size: 1rem;
+        padding: .6rem 1rem;
+        border: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+}
+
+
+div.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $gutter;
+
+    section {
+        flex-basis: calc(50% - ($gutter / 2));
+    }
+}
